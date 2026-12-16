@@ -1,0 +1,561 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3070" height="1720" viewBox="0 0 3070 1720" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="50" y="44" font-size="28" font-weight="bold" fill="#2b1b4b">SmartTicket: final ERD (3NF, 16 tables)</text>
+<text x="50" y="70" font-size="16" fill="#666">FUMBA Huriro · 25401 · INSY 8311 Phase IV · crow's-foot notation</text>
+<polyline points="500,224 680,224" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="500,224 680,224" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="509.0,213.0 509.0,235.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="517.0,213.0 517.0,235.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="658.0,224.0 680.0,235.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="658.0,224.0 680.0,213.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="650.0" cy="224.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="590.0" y="215" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">classifies</text>
+<text x="590.0" y="241" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="1130,212 1310,212" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1130,212 1310,212" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1139.0,201.0 1139.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1147.0,201.0 1147.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,212.0 1310.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,212.0 1310.0,201.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1280.0" cy="212.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1220.0" y="203" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">plays in</text>
+<text x="1220.0" y="229" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="1940,212 1760,212" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1940,212 1760,212" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1931.0,223.0 1931.0,201.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1923.0,223.0 1923.0,201.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1782.0,212.0 1760.0,201.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1782.0,212.0 1760.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1787.0,201.0 1787.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<text x="1850.0" y="203" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">features</text>
+<text x="1850.0" y="229" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">CASCADE</text>
+<polyline points="2390,212 2570,212" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2390,212 2570,212" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2399.0,201.0 2399.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2407.0,201.0 2407.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2548.0,212.0 2570.0,223.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2548.0,212.0 2570.0,201.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2540.0" cy="212.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2480.0" y="203" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">is priced in</text>
+<text x="2480.0" y="229" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">CASCADE</text>
+<polyline points="1130,742 1310,742" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1130,742 1310,742" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1139.0,731.0 1139.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1147.0,731.0 1147.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,742.0 1310.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,742.0 1310.0,731.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1280.0" cy="742.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1220.0" y="733" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">has</text>
+<text x="1220.0" y="759" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">CASCADE</text>
+<polyline points="1760,742 1940,742" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1760,742 1940,742" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1769.0,731.0 1769.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1777.0,731.0 1777.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1918.0,742.0 1940.0,753.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1918.0,742.0 1940.0,731.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1910.0" cy="742.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1850.0" y="733" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">contains</text>
+<text x="1850.0" y="759" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="1130,1172 1310,1172" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1130,1172 1310,1172" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1139.0,1161.0 1139.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1147.0,1161.0 1147.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,1172.0 1310.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1288.0,1172.0 1310.0,1161.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1280.0" cy="1172.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1220.0" y="1163" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">makes</text>
+<text x="1220.0" y="1189" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="1760,1172 1940,1172" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1760,1172 1940,1172" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1769.0,1161.0 1769.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1777.0,1161.0 1777.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1918.0,1172.0 1940.0,1183.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1918.0,1172.0 1940.0,1161.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1913.0,1183.0 1913.0,1161.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<text x="1850.0" y="1163" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">contains</text>
+<text x="1850.0" y="1189" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">CASCADE</text>
+<polyline points="300,150 300,100 2015,100 2015,150" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="300,150 300,100 2015,100 2015,150" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="289.0,141.0 311.0,141.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="289.0,133.0 311.0,133.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2015.0,128.0 2004.0,150.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2015.0,128.0 2026.0,150.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2015.0" cy="120.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1157.5" y="92" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">classifies</text>
+<text x="1157.5" y="111" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="50,210 22,210 22,326 140,326 140,292" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="50,210 22,210 22,326 140,326 140,292" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="40.0,221.0 40.0,199.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="26.0" cy="210.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<polyline points="140.0,314.0 151.0,292.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="140.0,314.0 129.0,292.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="140.0" cy="322.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="155" y="322" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">parent of</text>
+<text x="155" y="341" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">SET NULL</text>
+<polyline points="815,680 815,315" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="815,680 815,315" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="804.0,670.0 826.0,670.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="815.0" cy="656.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<polyline points="815.0,337.0 826.0,315.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="815.0,337.0 804.0,315.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="815.0" cy="345.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="827" y="497.5" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">home of</text>
+<text x="827" y="516.5" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">SET NULL</text>
+<polyline points="990,680 990,632 2015,632 2015,545" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="990,680 990,632 2015,632 2015,545" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="979.0,671.0 1001.0,671.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="979.0,663.0 1001.0,663.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2015.0,567.0 2026.0,545.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2015.0,567.0 2004.0,545.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2015.0" cy="575.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1502.5" y="623" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">hosts</text>
+<text x="1502.5" y="642" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="2190,545 2190,680" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2190,545 2190,680" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2201.0,554.0 2179.0,554.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2201.0,562.0 2179.0,562.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2190.0,658.0 2179.0,680.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2190.0,658.0 2201.0,680.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2190.0" cy="650.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2206" y="608.5" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">issues</text>
+<text x="2206" y="627.5" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="2750,680 2750,269" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2750,680 2750,269" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2739.0,671.0 2761.0,671.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2739.0,663.0 2761.0,663.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2750.0,291.0 2761.0,269.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2750.0,291.0 2739.0,269.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2750.0" cy="299.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2762" y="474.5" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">prices</text>
+<text x="2762" y="493.5" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="2750,845 2750,1048 1490,1048 1490,845" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2750,845 2750,1048 1490,1048 1490,845" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2761.0,854.0 2739.0,854.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2761.0,862.0 2739.0,862.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1490.0,867.0 1501.0,845.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1490.0,867.0 1479.0,845.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1490.0" cy="875.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1502" y="907" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">groups</text>
+<text x="1502" y="926" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="2120,891 2120,1110" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2120,891 2120,1110" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2131.0,900.0 2109.0,900.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2131.0,908.0 2109.0,908.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2120.0,1088.0 2109.0,1110.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2120.0,1088.0 2131.0,1110.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2120.0" cy="1080.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2132" y="1010" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">booked as</text>
+<text x="2132" y="1029" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="2250,891 2250,1078 2815,1078 2815,1110" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="2250,891 2250,1078 2815,1078 2815,1110" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2261.0,900.0 2239.0,900.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2261.0,908.0 2239.0,908.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2815.0,1088.0 2804.0,1110.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2815.0,1088.0 2826.0,1110.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2815.0" cy="1080.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2592.5" y="1069" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="middle" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">scanned at</text>
+<text x="2592.5" y="1088" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<polyline points="1490,1275 1490,1430" fill="none" stroke="#fff" stroke-width="7"/>
+<polyline points="1490,1275 1490,1430" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1501.0,1284.0 1479.0,1284.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1501.0,1292.0 1479.0,1292.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1490.0,1408.0 1479.0,1430.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="1490.0,1408.0 1501.0,1430.0" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="1490.0" cy="1400.0" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="1502" y="1348.5" font-size="14" fill="#5b5675" font-weight="normal" text-anchor="start" font-style="italic" stroke="#fff" stroke-width="4" paint-order="stroke">paid by</text>
+<text x="1502" y="1367.5" font-size="12" fill="#9a3412" font-weight="bold" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">NO ACTION</text>
+<rect x="50" y="150" width="450" height="142" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M50,186 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="275.0" y="174" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">CATEGORIES</text>
+<text x="62" y="208" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="116" y="208" font-size="15" fill="#222" font-weight="bold" text-anchor="start">category_id</text>
+<text x="298" y="208" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="490" y="208" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="62" y="231" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U</text>
+<text x="116" y="231" font-size="15" fill="#222" font-weight="normal" text-anchor="start">category_code</text>
+<text x="298" y="231" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(30)</text>
+<text x="490" y="231" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="116" y="254" font-size="15" fill="#222" font-weight="normal" text-anchor="start">category_name</text>
+<text x="298" y="254" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(60)</text>
+<text x="490" y="254" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="62" y="277" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="116" y="277" font-size="15" fill="#222" font-weight="normal" text-anchor="start">parent_category_id</text>
+<text x="298" y="277" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="490" y="277" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<rect x="680" y="150" width="450" height="165" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M680,186 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="905.0" y="174" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">PERFORMERS</text>
+<text x="692" y="208" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="746" y="208" font-size="15" fill="#222" font-weight="bold" text-anchor="start">performer_id</text>
+<text x="928" y="208" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1120" y="208" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="231" font-size="15" fill="#222" font-weight="normal" text-anchor="start">performer_name</text>
+<text x="928" y="231" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="1120" y="231" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="254" font-size="15" fill="#222" font-weight="normal" text-anchor="start">short_name</text>
+<text x="928" y="254" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="1120" y="254" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="692" y="277" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="746" y="277" font-size="15" fill="#222" font-weight="normal" text-anchor="start">category_id</text>
+<text x="928" y="277" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1120" y="277" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="692" y="300" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="746" y="300" font-size="15" fill="#222" font-weight="normal" text-anchor="start">home_venue_id</text>
+<text x="928" y="300" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1120" y="300" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<rect x="1310" y="150" width="450" height="96" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1310,186 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="1535.0" y="174" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">EVENT_PERFORMERS</text>
+<text x="1322" y="208" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK,FK</text>
+<text x="1376" y="208" font-size="15" fill="#222" font-weight="bold" text-anchor="start">event_id</text>
+<text x="1558" y="208" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="208" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="231" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK,FK</text>
+<text x="1376" y="231" font-size="15" fill="#222" font-weight="bold" text-anchor="start">performer_id</text>
+<text x="1558" y="231" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="231" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<rect x="1940" y="150" width="450" height="395" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1940,186 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2165.0" y="174" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">EVENTS</text>
+<text x="1952" y="208" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="2006" y="208" font-size="15" fill="#222" font-weight="bold" text-anchor="start">event_id</text>
+<text x="2188" y="208" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="208" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="231" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="2006" y="231" font-size="15" fill="#222" font-weight="normal" text-anchor="start">category_id</text>
+<text x="2188" y="231" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="231" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="254" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="2006" y="254" font-size="15" fill="#222" font-weight="normal" text-anchor="start">venue_id</text>
+<text x="2188" y="254" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="254" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="277" font-size="15" fill="#222" font-weight="normal" text-anchor="start">event_name</text>
+<text x="2188" y="277" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(150)</text>
+<text x="2380" y="277" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="300" font-size="15" fill="#222" font-weight="normal" text-anchor="start">short_name</text>
+<text x="2188" y="300" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="2380" y="300" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="323" font-size="15" fill="#222" font-weight="normal" text-anchor="start">start_datetime_utc</text>
+<text x="2188" y="323" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="2380" y="323" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="346" font-size="15" fill="#222" font-weight="normal" text-anchor="start">end_datetime_utc</text>
+<text x="2188" y="346" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="2380" y="346" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK NULL</text>
+<text x="2006" y="369" font-size="15" fill="#222" font-weight="normal" text-anchor="start">date_tbd</text>
+<text x="2188" y="369" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">CHAR(1)</text>
+<text x="2380" y="369" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="2006" y="392" font-size="15" fill="#222" font-weight="normal" text-anchor="start">time_tbd</text>
+<text x="2188" y="392" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">CHAR(1)</text>
+<text x="2380" y="392" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="2006" y="415" font-size="15" fill="#222" font-weight="normal" text-anchor="start">is_general_admission</text>
+<text x="2188" y="415" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">CHAR(1)</text>
+<text x="2380" y="415" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="2006" y="438" font-size="15" fill="#222" font-weight="normal" text-anchor="start">announced_on</text>
+<text x="2188" y="438" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">DATE</text>
+<text x="2380" y="438" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<text x="2006" y="461" font-size="15" fill="#222" font-weight="normal" text-anchor="start">sales_open_at</text>
+<text x="2188" y="461" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="2380" y="461" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="484" font-size="15" fill="#222" font-weight="normal" text-anchor="start">sales_close_at</text>
+<text x="2188" y="484" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="2380" y="484" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="2006" y="507" font-size="15" fill="#222" font-weight="normal" text-anchor="start">status</text>
+<text x="2188" y="507" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="2380" y="507" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="2006" y="530" font-size="15" fill="#222" font-weight="normal" text-anchor="start">is_rescheduled</text>
+<text x="2188" y="530" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">CHAR(1)</text>
+<text x="2380" y="530" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<rect x="2570" y="150" width="450" height="119" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M2570,186 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2795.0" y="174" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">EVENT_PRICES</text>
+<text x="2582" y="208" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK,FK</text>
+<text x="2636" y="208" font-size="15" fill="#222" font-weight="bold" text-anchor="start">event_id</text>
+<text x="2818" y="208" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="208" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2582" y="231" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK,FK</text>
+<text x="2636" y="231" font-size="15" fill="#222" font-weight="bold" text-anchor="start">tier_id</text>
+<text x="2818" y="231" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="231" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2636" y="254" font-size="15" fill="#222" font-weight="normal" text-anchor="start">price_rwf</text>
+<text x="2818" y="254" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="254" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<rect x="50" y="680" width="450" height="96" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M50,716 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="275.0" y="704" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">PUBLIC_HOLIDAYS</text>
+<text x="62" y="738" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="116" y="738" font-size="15" fill="#222" font-weight="bold" text-anchor="start">holiday_date</text>
+<text x="298" y="738" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">DATE</text>
+<text x="490" y="738" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="116" y="761" font-size="15" fill="#222" font-weight="normal" text-anchor="start">holiday_name</text>
+<text x="298" y="761" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(60)</text>
+<text x="490" y="761" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<rect x="680" y="680" width="450" height="303" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M680,716 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="905.0" y="704" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">VENUES</text>
+<text x="692" y="738" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="746" y="738" font-size="15" fill="#222" font-weight="bold" text-anchor="start">venue_id</text>
+<text x="928" y="738" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1120" y="738" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="761" font-size="15" fill="#222" font-weight="normal" text-anchor="start">venue_name</text>
+<text x="928" y="761" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="1120" y="761" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="784" font-size="15" fill="#222" font-weight="normal" text-anchor="start">street</text>
+<text x="928" y="784" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="1120" y="784" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<text x="746" y="807" font-size="15" fill="#222" font-weight="normal" text-anchor="start">city</text>
+<text x="928" y="807" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(60)</text>
+<text x="1120" y="807" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="830" font-size="15" fill="#222" font-weight="normal" text-anchor="start">state_region</text>
+<text x="928" y="830" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(30)</text>
+<text x="1120" y="830" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<text x="746" y="853" font-size="15" fill="#222" font-weight="normal" text-anchor="start">country</text>
+<text x="928" y="853" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">CHAR(2)</text>
+<text x="1120" y="853" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="746" y="876" font-size="15" fill="#222" font-weight="normal" text-anchor="start">postal_code</text>
+<text x="928" y="876" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="1120" y="876" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<text x="746" y="899" font-size="15" fill="#222" font-weight="normal" text-anchor="start">time_zone</text>
+<text x="928" y="899" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(40)</text>
+<text x="1120" y="899" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<text x="746" y="922" font-size="15" fill="#222" font-weight="normal" text-anchor="start">latitude</text>
+<text x="928" y="922" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(9,6)</text>
+<text x="1120" y="922" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="746" y="945" font-size="15" fill="#222" font-weight="normal" text-anchor="start">longitude</text>
+<text x="928" y="945" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(9,6)</text>
+<text x="1120" y="945" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="746" y="968" font-size="15" fill="#222" font-weight="normal" text-anchor="start">capacity</text>
+<text x="928" y="968" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(6)</text>
+<text x="1120" y="968" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK NULL</text>
+<rect x="1310" y="680" width="450" height="165" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1310,716 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="1535.0" y="704" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">SECTIONS</text>
+<text x="1322" y="738" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="1376" y="738" font-size="15" fill="#222" font-weight="bold" text-anchor="start">section_id</text>
+<text x="1558" y="738" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="738" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="761" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK,U1</text>
+<text x="1376" y="761" font-size="15" fill="#222" font-weight="normal" text-anchor="start">venue_id</text>
+<text x="1558" y="761" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="761" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="784" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U1</text>
+<text x="1376" y="784" font-size="15" fill="#222" font-weight="normal" text-anchor="start">section_code</text>
+<text x="1558" y="784" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(60)</text>
+<text x="1750" y="784" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1376" y="807" font-size="15" fill="#222" font-weight="normal" text-anchor="start">section_name</text>
+<text x="1558" y="807" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(60)</text>
+<text x="1750" y="807" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="830" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="1376" y="830" font-size="15" fill="#222" font-weight="normal" text-anchor="start">tier_id</text>
+<text x="1558" y="830" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="830" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<rect x="1940" y="680" width="450" height="211" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1940,716 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2165.0" y="704" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">TICKETS</text>
+<text x="1952" y="738" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="2006" y="738" font-size="15" fill="#222" font-weight="bold" text-anchor="start">ticket_id</text>
+<text x="2188" y="738" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="738" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="761" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK,U1</text>
+<text x="2006" y="761" font-size="15" fill="#222" font-weight="normal" text-anchor="start">event_id</text>
+<text x="2188" y="761" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="761" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="784" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK,U1</text>
+<text x="2006" y="784" font-size="15" fill="#222" font-weight="normal" text-anchor="start">section_id</text>
+<text x="2188" y="784" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="784" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="807" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U1</text>
+<text x="2006" y="807" font-size="15" fill="#222" font-weight="normal" text-anchor="start">row_label</text>
+<text x="2188" y="807" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="2380" y="807" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="830" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U1</text>
+<text x="2006" y="830" font-size="15" fill="#222" font-weight="normal" text-anchor="start">seat_no</text>
+<text x="2188" y="830" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(6)</text>
+<text x="2380" y="830" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="2006" y="853" font-size="15" fill="#222" font-weight="normal" text-anchor="start">delivery_type</text>
+<text x="2188" y="853" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(20)</text>
+<text x="2380" y="853" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="2006" y="876" font-size="15" fill="#222" font-weight="normal" text-anchor="start">status</text>
+<text x="2188" y="876" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="2380" y="876" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<rect x="2570" y="680" width="450" height="165" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M2570,716 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2795.0" y="704" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">PRICE_TIERS</text>
+<text x="2582" y="738" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="2636" y="738" font-size="15" fill="#222" font-weight="bold" text-anchor="start">tier_id</text>
+<text x="2818" y="738" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="738" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2582" y="761" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U</text>
+<text x="2636" y="761" font-size="15" fill="#222" font-weight="normal" text-anchor="start">tier_code</text>
+<text x="2818" y="761" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="3010" y="761" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="2636" y="784" font-size="15" fill="#222" font-weight="normal" text-anchor="start">tier_name</text>
+<text x="2818" y="784" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(30)</text>
+<text x="3010" y="784" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2636" y="807" font-size="15" fill="#222" font-weight="normal" text-anchor="start">default_price_rwf</text>
+<text x="2818" y="807" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="807" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="2582" y="830" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U</text>
+<text x="2636" y="830" font-size="15" fill="#222" font-weight="normal" text-anchor="start">tier_rank</text>
+<text x="2818" y="830" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(2)</text>
+<text x="3010" y="830" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<rect x="50" y="1110" width="450" height="234" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M50,1146 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="275.0" y="1134" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">AUDIT_LOG</text>
+<text x="62" y="1168" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="116" y="1168" font-size="15" fill="#222" font-weight="bold" text-anchor="start">audit_id</text>
+<text x="298" y="1168" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="490" y="1168" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="116" y="1191" font-size="15" fill="#222" font-weight="normal" text-anchor="start">db_user</text>
+<text x="298" y="1191" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(128)</text>
+<text x="490" y="1191" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<text x="116" y="1214" font-size="15" fill="#222" font-weight="normal" text-anchor="start">action_type</text>
+<text x="298" y="1214" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="490" y="1214" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="116" y="1237" font-size="15" fill="#222" font-weight="normal" text-anchor="start">table_name</text>
+<text x="298" y="1237" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(128)</text>
+<text x="490" y="1237" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="116" y="1260" font-size="15" fill="#222" font-weight="normal" text-anchor="start">record_key</text>
+<text x="298" y="1260" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(100)</text>
+<text x="490" y="1260" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<text x="116" y="1283" font-size="15" fill="#222" font-weight="normal" text-anchor="start">action_time</text>
+<text x="298" y="1283" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP</text>
+<text x="490" y="1283" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<text x="116" y="1306" font-size="15" fill="#222" font-weight="normal" text-anchor="start">action_status</text>
+<text x="298" y="1306" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="490" y="1306" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="116" y="1329" font-size="15" fill="#222" font-weight="normal" text-anchor="start">message</text>
+<text x="298" y="1329" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(4000)</text>
+<text x="490" y="1329" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">NULL</text>
+<rect x="680" y="1110" width="450" height="142" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M680,1146 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="905.0" y="1134" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">CUSTOMERS</text>
+<text x="692" y="1168" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="746" y="1168" font-size="15" fill="#222" font-weight="bold" text-anchor="start">customer_id</text>
+<text x="928" y="1168" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1120" y="1168" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="692" y="1191" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U</text>
+<text x="746" y="1191" font-size="15" fill="#222" font-weight="normal" text-anchor="start">customer_code</text>
+<text x="928" y="1191" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(20)</text>
+<text x="1120" y="1191" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="746" y="1214" font-size="15" fill="#222" font-weight="normal" text-anchor="start">region</text>
+<text x="928" y="1214" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(30)</text>
+<text x="1120" y="1214" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK NULL</text>
+<text x="746" y="1237" font-size="15" fill="#222" font-weight="normal" text-anchor="start">registered_at</text>
+<text x="928" y="1237" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="1120" y="1237" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<rect x="1310" y="1110" width="450" height="165" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1310,1146 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="1535.0" y="1134" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">BOOKINGS</text>
+<text x="1322" y="1168" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="1376" y="1168" font-size="15" fill="#222" font-weight="bold" text-anchor="start">booking_id</text>
+<text x="1558" y="1168" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="1168" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="1191" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="1376" y="1191" font-size="15" fill="#222" font-weight="normal" text-anchor="start">customer_id</text>
+<text x="1558" y="1191" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="1191" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1376" y="1214" font-size="15" fill="#222" font-weight="normal" text-anchor="start">booked_at</text>
+<text x="1558" y="1214" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="1750" y="1214" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<text x="1376" y="1237" font-size="15" fill="#222" font-weight="normal" text-anchor="start">hold_expires_at</text>
+<text x="1558" y="1237" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="1750" y="1237" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="1376" y="1260" font-size="15" fill="#222" font-weight="normal" text-anchor="start">status</text>
+<text x="1558" y="1260" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="1750" y="1260" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<rect x="1940" y="1110" width="450" height="142" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1940,1146 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2165.0" y="1134" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">BOOKING_ITEMS</text>
+<text x="1952" y="1168" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="2006" y="1168" font-size="15" fill="#222" font-weight="bold" text-anchor="start">booking_item_id</text>
+<text x="2188" y="1168" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="1168" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="1191" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK,U1</text>
+<text x="2006" y="1191" font-size="15" fill="#222" font-weight="normal" text-anchor="start">booking_id</text>
+<text x="2188" y="1191" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="1191" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1952" y="1214" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK,U1</text>
+<text x="2006" y="1214" font-size="15" fill="#222" font-weight="normal" text-anchor="start">ticket_id</text>
+<text x="2188" y="1214" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="1214" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2006" y="1237" font-size="15" fill="#222" font-weight="normal" text-anchor="start">price_paid_rwf</text>
+<text x="2188" y="1237" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="2380" y="1237" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<rect x="2570" y="1110" width="450" height="188" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M2570,1146 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="2795.0" y="1134" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">GATE_SCANS</text>
+<text x="2582" y="1168" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="2636" y="1168" font-size="15" fill="#222" font-weight="bold" text-anchor="start">scan_id</text>
+<text x="2818" y="1168" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="1168" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2582" y="1191" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="2636" y="1191" font-size="15" fill="#222" font-weight="normal" text-anchor="start">ticket_id</text>
+<text x="2818" y="1191" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="3010" y="1191" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2636" y="1214" font-size="15" fill="#222" font-weight="normal" text-anchor="start">gate_code</text>
+<text x="2818" y="1214" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="3010" y="1214" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="2636" y="1237" font-size="15" fill="#222" font-weight="normal" text-anchor="start">scanned_at</text>
+<text x="2818" y="1237" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="3010" y="1237" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<text x="2636" y="1260" font-size="15" fill="#222" font-weight="normal" text-anchor="start">scan_result</text>
+<text x="2818" y="1260" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="3010" y="1260" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="2636" y="1283" font-size="15" fill="#222" font-weight="normal" text-anchor="start">denial_reason</text>
+<text x="2818" y="1283" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(30)</text>
+<text x="3010" y="1283" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK NULL</text>
+<rect x="1310" y="1430" width="450" height="211" rx="8" fill="#fff" stroke="#2b1b4b" stroke-width="2"/>
+<path d="M1310,1466 v-28 q0,-8 8,-8 h434 q8,0 8,8 v28 z" fill="#2b1b4b"/>
+<text x="1535.0" y="1454" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">PAYMENTS</text>
+<text x="1322" y="1488" font-size="13" fill="#b07410" font-weight="bold" text-anchor="start">PK</text>
+<text x="1376" y="1488" font-size="15" fill="#222" font-weight="bold" text-anchor="start">payment_id</text>
+<text x="1558" y="1488" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="1488" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1322" y="1511" font-size="13" fill="#6b3fd0" font-weight="bold" text-anchor="start">FK</text>
+<text x="1376" y="1511" font-size="15" fill="#222" font-weight="normal" text-anchor="start">booking_id</text>
+<text x="1558" y="1511" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="1511" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1376" y="1534" font-size="15" fill="#222" font-weight="normal" text-anchor="start">method</text>
+<text x="1558" y="1534" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(10)</text>
+<text x="1750" y="1534" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="1376" y="1557" font-size="15" fill="#222" font-weight="normal" text-anchor="start">amount_rwf</text>
+<text x="1558" y="1557" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">NUMBER(10)</text>
+<text x="1750" y="1557" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK</text>
+<text x="1322" y="1580" font-size="13" fill="#777" font-weight="bold" text-anchor="start">U</text>
+<text x="1376" y="1580" font-size="15" fill="#222" font-weight="normal" text-anchor="start">payment_reference</text>
+<text x="1558" y="1580" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(40)</text>
+<text x="1750" y="1580" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end"></text>
+<text x="1376" y="1603" font-size="15" fill="#222" font-weight="normal" text-anchor="start">status</text>
+<text x="1558" y="1603" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">VARCHAR2(15)</text>
+<text x="1750" y="1603" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">CK DF</text>
+<text x="1376" y="1626" font-size="15" fill="#222" font-weight="normal" text-anchor="start">paid_at</text>
+<text x="1558" y="1626" font-size="12.5" fill="#555" font-weight="normal" text-anchor="start">TIMESTAMP(0)</text>
+<text x="1750" y="1626" font-size="11.5" fill="#0f766e" font-weight="bold" text-anchor="end">DF</text>
+<rect x="1940" y="1430" width="1080" height="250" rx="8" fill="#f7f4fb" stroke="#cfc6e6"/>
+<text x="1960" y="1464" font-size="18" fill="#2b1b4b" font-weight="bold" text-anchor="start">Legend (crow&#x27;s foot)</text>
+<polyline points="1965,1500 2070,1500" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2061,1511 2061,1489" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2053,1511 2053,1489" fill="none" stroke="#3b3552" stroke-width="2"/>
+<text x="2090" y="1505" font-size="15" fill="#222" font-weight="normal" text-anchor="start">exactly one (mandatory)</text>
+<polyline points="1965,1537 2070,1537" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2060,1548 2060,1526" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2046" cy="1537" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2090" y="1542" font-size="15" fill="#222" font-weight="normal" text-anchor="start">zero or one (optional)</text>
+<polyline points="1965,1574 2070,1574" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2048,1574 2070,1585" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2048,1574 2070,1563" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2043,1585 2043,1563" fill="none" stroke="#3b3552" stroke-width="2"/>
+<text x="2090" y="1579" font-size="15" fill="#222" font-weight="normal" text-anchor="start">one or many</text>
+<polyline points="1965,1611 2070,1611" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2048,1611 2070,1622" fill="none" stroke="#3b3552" stroke-width="2"/>
+<polyline points="2048,1611 2070,1600" fill="none" stroke="#3b3552" stroke-width="2"/>
+<circle cx="2040" cy="1611" r="7" fill="#fff" stroke="#3b3552" stroke-width="2"/>
+<text x="2090" y="1616" font-size="15" fill="#222" font-weight="normal" text-anchor="start">zero or many</text>
+<text x="2390" y="1498" font-size="15" fill="#222" font-weight="normal" text-anchor="start">PK primary key · FK foreign key</text>
+<text x="2390" y="1525" font-size="15" fill="#222" font-weight="normal" text-anchor="start">U unique · U1 unique together</text>
+<text x="2390" y="1552" font-size="15" fill="#222" font-weight="normal" text-anchor="start">CK check constraint · DF default value</text>
+<text x="2390" y="1579" font-size="15" fill="#222" font-weight="normal" text-anchor="start">NULL optional column; all others are NOT NULL</text>
+<text x="2390" y="1606" font-size="15" fill="#222" font-weight="normal" text-anchor="start">Red text under a line: the ON DELETE rule</text>
+<text x="2390" y="1633" font-size="15" fill="#222" font-weight="normal" text-anchor="start">(NO ACTION = Oracle default, no clause)</text>
+<text x="2390" y="1660" font-size="15" fill="#222" font-weight="normal" text-anchor="start">PUBLIC_HOLIDAYS, AUDIT_LOG: used by triggers</text>
+</svg>
