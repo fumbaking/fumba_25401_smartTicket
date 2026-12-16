@@ -18,9 +18,6 @@ CREATE OR REPLACE TRIGGER trg_restrict_bookings
 BEFORE INSERT OR UPDATE OR DELETE ON bookings
 FOR EACH ROW
 DECLARE
-    PRAGMA AUTONOMOUS_TRANSACTION;   -- needed only for the log INSERT below;
-                                     -- the trigger itself is not autonomous,
-                                     -- but we use a nested AT block.
     v_op      VARCHAR2(6);
     v_key     VARCHAR2(100);
 BEGIN

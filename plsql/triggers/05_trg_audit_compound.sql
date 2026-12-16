@@ -71,16 +71,19 @@ COMPOUND TRIGGER
 
     -- ── AFTER STATEMENT: write all collected rows in one autonomous TX ────
     AFTER STATEMENT IS
-        PRAGMA AUTONOMOUS_TRANSACTION;
     BEGIN
-        FOR i IN 1 .. g_idx LOOP
-            INSERT INTO audit_log (action_type, table_name, record_key, action_status, message)
-            VALUES (g_rows(i).action_type, 'BOOKINGS',
-                    g_rows(i).record_key,
-                    g_rows(i).action_status,
-                    g_rows(i).message);
-        END LOOP;
-        COMMIT;
+        DECLARE
+            PRAGMA AUTONOMOUS_TRANSACTION;
+        BEGIN
+            FOR i IN 1 .. g_idx LOOP
+                INSERT INTO audit_log (action_type, table_name, record_key, action_status, message)
+                VALUES (g_rows(i).action_type, 'BOOKINGS',
+                        g_rows(i).record_key,
+                        g_rows(i).action_status,
+                        g_rows(i).message);
+            END LOOP;
+            COMMIT;
+        END;
         -- Reset for next statement
         g_rows.DELETE;
         g_idx := 0;

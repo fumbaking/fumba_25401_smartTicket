@@ -25,7 +25,7 @@ Files stay in the folders that each phase's instructions require. This index gro
 | IV | Tables, data loading and validation | ✅ Done |
 | V | PL/SQL development | ✅ Done |
 | VI | Advanced programming and auditing | ✅ Done |
-| VII | Documentation, innovation, final presentation | ⏳ Not started |
+| VII | Documentation, innovation, final presentation | ✅ Done |
 
 ### Phase 0: Research, Data Source and Project Proposal
 
@@ -886,6 +886,32 @@ END trg_audit_bookings_compound;
 ```
 
 
+
+---
+
+#### Phase VII: Documentation, Innovation and Final Presentation
+
+| File | What it is |
+|---|---|
+| [docs/presentation/FUMBA_25401_SmartTicket_Final.pptx](docs/presentation/FUMBA_25401_SmartTicket_Final.pptx) · [.pdf](docs/presentation/FUMBA_25401_SmartTicket_Final.pdf) | Final presentation: full project from Phase 0 to VII |
+| [docs/presentation/SmartTicket_Capstone.pptx](docs/presentation/SmartTicket_Capstone.pptx) | Capstone presentation slides |
+| [docs/presentation/SmartTicket_Report.docx](docs/presentation/SmartTicket_Report.docx) · [.pdf](docs/presentation/SmartTicket_Report.pdf) | Final project report |
+| [innovation/README.md](innovation/README.md) | Dashboard documentation: connection details, tables loaded, pages, screenshots, innovation rationale |
+| [innovation/SmartTicket_Dashboard.pbix](innovation/SmartTicket_Dashboard.pbix) | Power BI Desktop file |
+| [screenshots/powerbi_revenue_per_event.png](screenshots/powerbi_revenue_per_event.png) | Dashboard chart: confirmed revenue per booking |
+| [screenshots/powerbi_payments_by_booking.png](screenshots/powerbi_payments_by_booking.png) | Dashboard chart: payment amount per booking reference |
+
+#### Phase VII: Innovation — Live Power BI Dashboard
+
+The dashboard connects Power BI Desktop to the Oracle PDB via ODBC and visualises live data from the SmartTicket database.
+
+**Chart 4: Revenue per event** — confirmed payment totals (RWF) per booking, showing which bookings generated the most revenue.
+
+![Revenue per event](screenshots/powerbi_revenue_per_event.png)
+
+**Chart 5: Payments by booking** — payment reference and amount per booking, giving a full breakdown of all completed transactions.
+
+![Payments by booking](screenshots/powerbi_payments_by_booking.png)
 
 ---
 
