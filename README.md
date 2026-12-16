@@ -180,6 +180,14 @@ Script 05 creates the directory objects `ST_DATA` and `ST_RAW`, which must point
 
 **Result:** 16 tables, 153 named constraints (all enabled and validated), 42 indexes, 4 views. Row counts: venues 197, events 1,370, tickets 13,529, customers 500, bookings 600, payments 530. All 18 foreign-key orphan checks return 0, and all 13 constraint tests and 5 delete-rule tests behave as designed.
 
+#### Evidence
+
+![Phase IV screenshot 1](screenshots/phase4_index.png)
+
+![Phase IV screenshot 2](screenshots/phase4_2.png)
+
+![Phase IV screenshot 3](screenshots/phase4_3.png)
+
 Phases V–VII are not started.
 
 ---
