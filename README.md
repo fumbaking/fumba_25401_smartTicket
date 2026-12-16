@@ -10,7 +10,7 @@
 | **Instructor** | Eric Maniraguha |
 | **Academic year** | 2026–2027, Semester I |
 | **Repository** | https://github.com/fumbaking/fumba_25401_smartTicket |
-| **Current phase** | Phases 0–IV done; next: Phase V (PL/SQL development) |
+| **Current phase** | Phases 0–V done; next: Phase VI (advanced programming and auditing) |
 
 ## Deliverables by phase
 
@@ -23,7 +23,7 @@ Files stay in the folders that each phase's instructions require. This index gro
 | II | Data sourcing, normalisation, logical design | ✅ Done |
 | III | Pluggable database (PDB) creation | ✅ Done |
 | IV | Tables, data loading and validation | ✅ Done |
-| V | PL/SQL development | ⏳ Not started |
+| V | PL/SQL development | ✅ Done |
 | VI | Advanced programming and auditing | ⏳ Not started |
 | VII | Documentation, innovation, final presentation | ⏳ Not started |
 
@@ -188,7 +188,538 @@ Script 05 creates the directory objects `ST_DATA` and `ST_RAW`, which must point
 
 ![Phase IV screenshot 3](screenshots/phase4_3.png)
 
-Phases V–VII are not started.
+#### Phase V: PL/SQL Development (done)
+
+| File | What it is |
+|---|---|
+| [plsql/packages/01_pkg_ticketing.sql](plsql/packages/01_pkg_ticketing.sql) | Booking, payment and cancellation package (spec + body) |
+| [plsql/packages/02_pkg_gate.sql](plsql/packages/02_pkg_gate.sql) | Gate scanning and entry validation package (spec + body) |
+| [plsql/packages/03_pkg_reports.sql](plsql/packages/03_pkg_reports.sql) | Analytics package: revenue rank, daily trend, running totals (spec + body) |
+| [plsql/procedures/](plsql/procedures/) | `sp_book_tickets`, `sp_record_payment`, `sp_cancel_booking`, `sp_scan_ticket`, `sp_release_expired_holds` |
+| [plsql/functions/](plsql/functions/) | `fn_booking_total`, `fn_available_seats`, `fn_occupancy_pct`, `fn_customer_ticket_count` |
+| [plsql/analytics/](plsql/analytics/) | Five standalone analytics queries (window functions) |
+| [tests/01_plsql_tests.sql](tests/01_plsql_tests.sql) | End-to-end test: book → pay → scan → cancel |
+| [database/run_phase5.sql](database/run_phase5.sql) | Master runner: compiles all Phase V objects in order |
+
+To run everything, from the repository root:
+
+```text
+sqlplus fumba_admin@//localhost:1521/b_25401_fumba_smartticket_db @database/run_phase5.sql
+```
+
+---
+
+### Phase V — Package source code and explanations
+
+#### `pkg_ticketing` — booking, payment and cancellation
+
+**What it does:** groups all transactional logic for the ticket sales lifecycle. The spec exposes two constants (`c_max_tickets = 6`, `c_hold_minutes = 15`), four named exceptions, three procedures and two functions. The body keeps a private `p_log_audit` procedure that writes to `AUDIT_LOG` using an autonomous transaction so that denied-attempt log entries survive a rollback.
+
+**Public interface**
+
+| Name | Type | Purpose |
+|---|---|---|
+| `book_tickets` | Procedure | Validates the event is open and the customer is under the 6-ticket limit, then locks each seat with `SELECT … FOR UPDATE NOWAIT`, marks it `HELD`, inserts a `BOOKING_ITEMS` row and creates a `PENDING` booking with a 15-minute hold expiry |
+| `record_payment` | Procedure | Checks the booking is still `PENDING`, calls `booking_total` to get the expected amount, rejects the payment if it does not match, then inserts a `COMPLETED` payment, sets the booking to `CONFIRMED` and marks all tickets `SOLD` |
+| `cancel_booking` | Procedure | Works on `PENDING` or `CONFIRMED` bookings; releases seats back to `AVAILABLE`, sets the booking to `CANCELLED` and flags any completed payment as `REFUND_PENDING` |
+| `booking_total` | Function | Returns `SUM(price_paid_rwf)` from `BOOKING_ITEMS` for the given booking |
+| `customer_ticket_count` | Function | Counts active (`PENDING`/`CONFIRMED`) tickets a customer already holds for an event; used by the anti-scalping check |
+
+```sql
+-- ── Package spec ─────────────────────────────────────────────────────────────
+CREATE OR REPLACE PACKAGE pkg_ticketing AS
+
+    c_max_tickets   CONSTANT NUMBER := 6;
+    c_hold_minutes  CONSTANT NUMBER := 15;
+
+    e_seat_unavailable  EXCEPTION;
+    e_limit_exceeded    EXCEPTION;
+    e_event_closed      EXCEPTION;
+    e_payment_mismatch  EXCEPTION;
+    PRAGMA EXCEPTION_INIT(e_seat_unavailable, -20001);
+    PRAGMA EXCEPTION_INIT(e_limit_exceeded,   -20002);
+    PRAGMA EXCEPTION_INIT(e_event_closed,     -20003);
+    PRAGMA EXCEPTION_INIT(e_payment_mismatch, -20005);
+
+    PROCEDURE book_tickets (
+        p_customer_id  IN  customers.customer_id%TYPE,
+        p_event_id     IN  events.event_id%TYPE,
+        p_ticket_ids   IN  SYS.ODCINUMBERLIST,
+        p_booking_id   OUT bookings.booking_id%TYPE
+    );
+
+    PROCEDURE record_payment (
+        p_booking_id        IN  bookings.booking_id%TYPE,
+        p_method            IN  payments.method%TYPE,
+        p_amount_rwf        IN  payments.amount_rwf%TYPE,
+        p_payment_reference IN  payments.payment_reference%TYPE,
+        p_payment_id        OUT payments.payment_id%TYPE
+    );
+
+    PROCEDURE cancel_booking (
+        p_booking_id IN bookings.booking_id%TYPE
+    );
+
+    FUNCTION booking_total (
+        p_booking_id IN bookings.booking_id%TYPE
+    ) RETURN NUMBER;
+
+    FUNCTION customer_ticket_count (
+        p_customer_id IN customers.customer_id%TYPE,
+        p_event_id    IN events.event_id%TYPE
+    ) RETURN NUMBER;
+
+END pkg_ticketing;
+/
+
+-- ── Package body ─────────────────────────────────────────────────────────────
+CREATE OR REPLACE PACKAGE BODY pkg_ticketing AS
+
+    -- Private: write one audit row using an autonomous transaction
+    PROCEDURE p_log_audit (
+        p_action  IN audit_log.action_type%TYPE,
+        p_table   IN audit_log.table_name%TYPE,
+        p_key     IN audit_log.record_key%TYPE,
+        p_status  IN audit_log.action_status%TYPE,
+        p_msg     IN audit_log.message%TYPE
+    ) AS
+        PRAGMA AUTONOMOUS_TRANSACTION;
+    BEGIN
+        INSERT INTO audit_log (action_type, table_name, record_key, action_status, message)
+        VALUES (p_action, p_table, p_key, p_status, p_msg);
+        COMMIT;
+    END p_log_audit;
+
+    PROCEDURE book_tickets (
+        p_customer_id  IN  customers.customer_id%TYPE,
+        p_event_id     IN  events.event_id%TYPE,
+        p_ticket_ids   IN  SYS.ODCINUMBERLIST,
+        p_booking_id   OUT bookings.booking_id%TYPE
+    ) AS
+        v_event_status  events.status%TYPE;
+        v_start_dt      events.start_datetime_utc%TYPE;
+        v_ticket_status tickets.status%TYPE;
+        v_tier_id       sections.tier_id%TYPE;
+        v_price         event_prices.price_rwf%TYPE;
+        v_existing_cnt  NUMBER;
+    BEGIN
+        SELECT status, start_datetime_utc
+        INTO   v_event_status, v_start_dt
+        FROM   events WHERE event_id = p_event_id;
+
+        IF v_event_status IN ('CANCELLED','COMPLETED') OR v_start_dt <= SYSTIMESTAMP THEN
+            p_log_audit('BOOK','BOOKINGS', TO_CHAR(p_event_id), 'DENIED', 'Event closed');
+            RAISE_APPLICATION_ERROR(-20003, 'Event is cancelled or has already started');
+        END IF;
+
+        SELECT COUNT(*) INTO v_existing_cnt
+        FROM   booking_items bi
+        JOIN   bookings b ON b.booking_id = bi.booking_id
+        JOIN   tickets  t ON t.ticket_id  = bi.ticket_id
+        WHERE  b.customer_id = p_customer_id
+        AND    t.event_id    = p_event_id
+        AND    b.status IN ('PENDING','CONFIRMED');
+
+        IF v_existing_cnt + p_ticket_ids.COUNT > c_max_tickets THEN
+            p_log_audit('BOOK','BOOKINGS', TO_CHAR(p_customer_id), 'DENIED', 'Ticket limit exceeded');
+            RAISE_APPLICATION_ERROR(-20002,
+                'Adding ' || p_ticket_ids.COUNT || ' ticket(s) would exceed the limit of ' || c_max_tickets);
+        END IF;
+
+        INSERT INTO bookings (customer_id, hold_expires_at)
+        VALUES (p_customer_id, SYSTIMESTAMP + INTERVAL '1' MINUTE * c_hold_minutes)
+        RETURNING booking_id INTO p_booking_id;
+
+        FOR i IN 1 .. p_ticket_ids.COUNT LOOP
+            SELECT t.status, s.tier_id
+            INTO   v_ticket_status, v_tier_id
+            FROM   tickets t JOIN sections s ON s.section_id = t.section_id
+            WHERE  t.ticket_id = p_ticket_ids(i)
+            FOR UPDATE NOWAIT;
+
+            IF v_ticket_status <> 'AVAILABLE' THEN
+                p_log_audit('BOOK','TICKETS', TO_CHAR(p_ticket_ids(i)), 'DENIED', 'Seat unavailable');
+                RAISE_APPLICATION_ERROR(-20001, 'Seat ' || p_ticket_ids(i) || ' is not available');
+            END IF;
+
+            SELECT price_rwf INTO v_price
+            FROM   event_prices WHERE event_id = p_event_id AND tier_id = v_tier_id;
+
+            UPDATE tickets SET status = 'HELD' WHERE ticket_id = p_ticket_ids(i);
+
+            INSERT INTO booking_items (booking_id, ticket_id, price_paid_rwf)
+            VALUES (p_booking_id, p_ticket_ids(i), v_price);
+        END LOOP;
+
+        p_log_audit('BOOK','BOOKINGS', TO_CHAR(p_booking_id), 'ALLOWED',
+                    p_ticket_ids.COUNT || ' seat(s) held');
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('Booking ' || p_booking_id || ' created.');
+    EXCEPTION
+        WHEN e_seat_unavailable OR e_limit_exceeded OR e_event_closed THEN
+            ROLLBACK; RAISE;
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RAISE_APPLICATION_ERROR(-20099, 'book_tickets failed: ' || SQLERRM);
+    END book_tickets;
+
+    PROCEDURE record_payment (
+        p_booking_id        IN  bookings.booking_id%TYPE,
+        p_method            IN  payments.method%TYPE,
+        p_amount_rwf        IN  payments.amount_rwf%TYPE,
+        p_payment_reference IN  payments.payment_reference%TYPE,
+        p_payment_id        OUT payments.payment_id%TYPE
+    ) AS
+        v_status bookings.status%TYPE;
+        v_total  NUMBER;
+    BEGIN
+        SELECT status INTO v_status FROM bookings
+        WHERE booking_id = p_booking_id FOR UPDATE NOWAIT;
+
+        IF v_status <> 'PENDING' THEN
+            RAISE_APPLICATION_ERROR(-20005, 'Booking ' || p_booking_id || ' is not PENDING');
+        END IF;
+
+        v_total := booking_total(p_booking_id);
+
+        IF p_amount_rwf <> v_total THEN
+            p_log_audit('PAYMENT','PAYMENTS', TO_CHAR(p_booking_id), 'DENIED',
+                        'Mismatch: paid=' || p_amount_rwf || ' total=' || v_total);
+            RAISE_APPLICATION_ERROR(-20005,
+                'Amount ' || p_amount_rwf || ' does not match total ' || v_total);
+        END IF;
+
+        INSERT INTO payments (booking_id, method, amount_rwf, payment_reference, status)
+        VALUES (p_booking_id, p_method, p_amount_rwf, p_payment_reference, 'COMPLETED')
+        RETURNING payment_id INTO p_payment_id;
+
+        UPDATE bookings SET status = 'CONFIRMED' WHERE booking_id = p_booking_id;
+        UPDATE tickets SET status = 'SOLD'
+        WHERE  ticket_id IN (SELECT ticket_id FROM booking_items WHERE booking_id = p_booking_id);
+
+        p_log_audit('PAYMENT','PAYMENTS', TO_CHAR(p_payment_id), 'ALLOWED', 'Payment confirmed');
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('Payment ' || p_payment_id || ' confirmed.');
+    EXCEPTION
+        WHEN e_payment_mismatch THEN ROLLBACK; RAISE;
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RAISE_APPLICATION_ERROR(-20099, 'record_payment failed: ' || SQLERRM);
+    END record_payment;
+
+    PROCEDURE cancel_booking (
+        p_booking_id IN bookings.booking_id%TYPE
+    ) AS
+        v_status   bookings.status%TYPE;
+        v_released NUMBER;
+    BEGIN
+        SELECT status INTO v_status FROM bookings
+        WHERE booking_id = p_booking_id FOR UPDATE NOWAIT;
+
+        IF v_status NOT IN ('PENDING','CONFIRMED') THEN
+            RAISE_APPLICATION_ERROR(-20099,
+                'Booking ' || p_booking_id || ' cannot be cancelled (status: ' || v_status || ')');
+        END IF;
+
+        UPDATE tickets SET status = 'AVAILABLE'
+        WHERE  ticket_id IN (SELECT ticket_id FROM booking_items WHERE booking_id = p_booking_id)
+        AND    status IN ('HELD','SOLD');
+        v_released := SQL%ROWCOUNT;
+
+        UPDATE bookings SET status = 'CANCELLED' WHERE booking_id = p_booking_id;
+        UPDATE payments SET status = 'REFUND_PENDING'
+        WHERE  booking_id = p_booking_id AND status = 'COMPLETED';
+
+        p_log_audit('CANCEL','BOOKINGS', TO_CHAR(p_booking_id), 'ALLOWED',
+                    v_released || ' seat(s) released');
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('Booking ' || p_booking_id || ' cancelled.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RAISE_APPLICATION_ERROR(-20099, 'cancel_booking failed: ' || SQLERRM);
+    END cancel_booking;
+
+    FUNCTION booking_total (
+        p_booking_id IN bookings.booking_id%TYPE
+    ) RETURN NUMBER AS
+        v_total NUMBER;
+    BEGIN
+        SELECT NVL(SUM(price_paid_rwf), 0) INTO v_total
+        FROM   booking_items WHERE booking_id = p_booking_id;
+        RETURN v_total;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20099, 'booking_total failed: ' || SQLERRM);
+    END booking_total;
+
+    FUNCTION customer_ticket_count (
+        p_customer_id IN customers.customer_id%TYPE,
+        p_event_id    IN events.event_id%TYPE
+    ) RETURN NUMBER AS
+        v_count NUMBER;
+    BEGIN
+        SELECT COUNT(*) INTO v_count
+        FROM   booking_items bi
+        JOIN   bookings b ON b.booking_id = bi.booking_id
+        JOIN   tickets  t ON t.ticket_id  = bi.ticket_id
+        WHERE  b.customer_id = p_customer_id
+        AND    t.event_id    = p_event_id
+        AND    b.status IN ('PENDING','CONFIRMED');
+        RETURN v_count;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20099, 'customer_ticket_count failed: ' || SQLERRM);
+    END customer_ticket_count;
+
+END pkg_ticketing;
+/
+```
+
+---
+
+#### `pkg_gate` — gate scanning and entry validation
+
+**What it does:** handles the physical gate check-in. `scan_ticket` locks the ticket row, rejects it if it is already `USED` or not `SOLD`, otherwise marks it `USED` and inserts an `ADMITTED` row in `GATE_SCANS`. Every denial (duplicate scan, wrong status) is also recorded in `GATE_SCANS` before the error is raised, so the security log is always complete. `last_scan_result` is a read-only helper that returns the most recent scan outcome for a ticket.
+
+**Public interface**
+
+| Name | Type | Purpose |
+|---|---|---|
+| `scan_ticket` | Procedure | Admits a `SOLD` ticket once; logs `DENIED` with a reason for any other status |
+| `last_scan_result` | Function | Returns the latest `scan_result` (`ADMITTED` / `DENIED`) for a ticket, or `NULL` if never scanned |
+
+```sql
+CREATE OR REPLACE PACKAGE pkg_gate AS
+
+    e_already_scanned EXCEPTION;
+    PRAGMA EXCEPTION_INIT(e_already_scanned, -20004);
+
+    PROCEDURE scan_ticket (
+        p_ticket_id IN  tickets.ticket_id%TYPE,
+        p_gate_code IN  gate_scans.gate_code%TYPE,
+        p_scan_id   OUT gate_scans.scan_id%TYPE
+    );
+
+    FUNCTION last_scan_result (
+        p_ticket_id IN tickets.ticket_id%TYPE
+    ) RETURN gate_scans.scan_result%TYPE;
+
+END pkg_gate;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_gate AS
+
+    PROCEDURE scan_ticket (
+        p_ticket_id IN  tickets.ticket_id%TYPE,
+        p_gate_code IN  gate_scans.gate_code%TYPE,
+        p_scan_id   OUT gate_scans.scan_id%TYPE
+    ) AS
+        v_status tickets.status%TYPE;
+    BEGIN
+        SELECT status INTO v_status FROM tickets
+        WHERE ticket_id = p_ticket_id FOR UPDATE NOWAIT;
+
+        IF v_status = 'USED' THEN
+            INSERT INTO gate_scans (ticket_id, gate_code, scan_result, denial_reason)
+            VALUES (p_ticket_id, p_gate_code, 'DENIED', 'ALREADY_USED')
+            RETURNING scan_id INTO p_scan_id;
+            COMMIT;
+            RAISE_APPLICATION_ERROR(-20004, 'Ticket ' || p_ticket_id || ' already used');
+        END IF;
+
+        IF v_status <> 'SOLD' THEN
+            INSERT INTO gate_scans (ticket_id, gate_code, scan_result, denial_reason)
+            VALUES (p_ticket_id, p_gate_code, 'DENIED', 'NOT_SOLD')
+            RETURNING scan_id INTO p_scan_id;
+            COMMIT;
+            RAISE_APPLICATION_ERROR(-20004,
+                'Ticket ' || p_ticket_id || ' status is ' || v_status);
+        END IF;
+
+        UPDATE tickets SET status = 'USED' WHERE ticket_id = p_ticket_id;
+
+        INSERT INTO gate_scans (ticket_id, gate_code, scan_result)
+        VALUES (p_ticket_id, p_gate_code, 'ADMITTED')
+        RETURNING scan_id INTO p_scan_id;
+
+        COMMIT;
+        DBMS_OUTPUT.PUT_LINE('Ticket ' || p_ticket_id || ' ADMITTED at ' || p_gate_code);
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN
+            ROLLBACK;
+            RAISE_APPLICATION_ERROR(-20099, 'Ticket ' || p_ticket_id || ' not found');
+        WHEN e_already_scanned THEN RAISE;
+        WHEN OTHERS THEN
+            ROLLBACK;
+            RAISE_APPLICATION_ERROR(-20099, 'scan_ticket failed: ' || SQLERRM);
+    END scan_ticket;
+
+    FUNCTION last_scan_result (
+        p_ticket_id IN tickets.ticket_id%TYPE
+    ) RETURN gate_scans.scan_result%TYPE AS
+        v_result gate_scans.scan_result%TYPE;
+    BEGIN
+        SELECT scan_result INTO v_result
+        FROM   gate_scans
+        WHERE  ticket_id = p_ticket_id
+        AND    scanned_at = (SELECT MAX(scanned_at) FROM gate_scans WHERE ticket_id = p_ticket_id);
+        RETURN v_result;
+    EXCEPTION
+        WHEN NO_DATA_FOUND THEN RETURN NULL;
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20099, 'last_scan_result failed: ' || SQLERRM);
+    END last_scan_result;
+
+END pkg_gate;
+/
+```
+
+---
+
+#### `pkg_reports` — analytics
+
+**What it does:** provides three reporting procedures and one pipelined function, all using advanced SQL features. `print_event_revenue_rank` uses an explicit cursor with the `RANK()` window function to list events at a venue ordered by confirmed revenue. `print_daily_sales_trend` uses `BULK COLLECT` and the `LAG()` window function to show day-over-day sales change. `print_running_revenue` uses `BULK COLLECT` with a `SUM() OVER (… ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)` frame to produce a running total. `get_event_sales` is a pipelined function that returns a table of sales rows for a given event, usable directly in a `SELECT` statement.
+
+**Public interface**
+
+| Name | Type | Purpose |
+|---|---|---|
+| `print_event_revenue_rank` | Procedure | Prints events at a venue ranked by confirmed revenue using `RANK()` |
+| `print_daily_sales_trend` | Procedure | Prints daily ticket sales with previous-day comparison using `LAG()` and `BULK COLLECT` |
+| `print_running_revenue` | Procedure | Prints each payment with a running cumulative total using a window frame and `BULK COLLECT` |
+| `get_event_sales` | Pipelined function | Returns sold-ticket count and confirmed revenue for an event; callable as `SELECT * FROM TABLE(pkg_reports.get_event_sales(:id))` |
+
+```sql
+CREATE OR REPLACE PACKAGE pkg_reports AS
+
+    TYPE t_event_sales_row IS RECORD (
+        event_id    events.event_id%TYPE,
+        event_name  events.event_name%TYPE,
+        tickets_sold NUMBER,
+        revenue_rwf  NUMBER
+    );
+    TYPE t_event_sales_tab IS TABLE OF t_event_sales_row;
+
+    PROCEDURE print_event_revenue_rank (p_venue_id IN venues.venue_id%TYPE);
+    PROCEDURE print_daily_sales_trend;
+    PROCEDURE print_running_revenue;
+    FUNCTION  get_event_sales (p_event_id IN events.event_id%TYPE)
+              RETURN t_event_sales_tab PIPELINED;
+
+END pkg_reports;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_reports AS
+
+    PROCEDURE print_event_revenue_rank (p_venue_id IN venues.venue_id%TYPE) AS
+        CURSOR cur_rank IS
+            SELECT e.event_name,
+                   SUM(bi.price_paid_rwf)                             AS revenue,
+                   RANK() OVER (ORDER BY SUM(bi.price_paid_rwf) DESC) AS rev_rank
+            FROM   bookings      b
+            JOIN   booking_items bi ON bi.booking_id = b.booking_id
+            JOIN   tickets       t  ON t.ticket_id   = bi.ticket_id
+            JOIN   events        e  ON e.event_id    = t.event_id
+            WHERE  e.venue_id = p_venue_id
+            AND    b.status   = 'CONFIRMED'
+            GROUP  BY e.event_id, e.event_name
+            ORDER  BY rev_rank;
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE(RPAD('Rank',6) || RPAD('Revenue (RWF)',18) || 'Event');
+        FOR rec IN cur_rank LOOP
+            DBMS_OUTPUT.PUT_LINE(RPAD(rec.rev_rank,6) ||
+                                 RPAD(rec.revenue,18) ||
+                                 rec.event_name);
+        END LOOP;
+    END print_event_revenue_rank;
+
+    PROCEDURE print_daily_sales_trend AS
+        TYPE t_row IS RECORD (
+            sale_date   DATE,
+            daily_sales NUMBER,
+            prev_sales  NUMBER,
+            change_pct  NUMBER
+        );
+        TYPE t_tab IS TABLE OF t_row;
+        v_data t_tab;
+    BEGIN
+        SELECT TRUNC(p.paid_at),
+               COUNT(*),
+               LAG(COUNT(*)) OVER (ORDER BY TRUNC(p.paid_at)),
+               ROUND((COUNT(*) - LAG(COUNT(*)) OVER (ORDER BY TRUNC(p.paid_at)))
+                     / NULLIF(LAG(COUNT(*)) OVER (ORDER BY TRUNC(p.paid_at)),0) * 100, 1)
+        BULK COLLECT INTO v_data
+        FROM   payments p
+        WHERE  p.status = 'COMPLETED'
+        GROUP  BY TRUNC(p.paid_at)
+        ORDER  BY 1;
+
+        DBMS_OUTPUT.PUT_LINE(RPAD('Date',14) || RPAD('Sales',10) ||
+                             RPAD('Prev',10) || 'Change %');
+        FOR i IN 1 .. v_data.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                RPAD(TO_CHAR(v_data(i).sale_date,'YYYY-MM-DD'),14) ||
+                RPAD(v_data(i).daily_sales,10) ||
+                RPAD(NVL(TO_CHAR(v_data(i).prev_sales),'—'),10) ||
+                NVL(TO_CHAR(v_data(i).change_pct),'—'));
+        END LOOP;
+    END print_daily_sales_trend;
+
+    PROCEDURE print_running_revenue AS
+        TYPE t_row IS RECORD (
+            paid_at       DATE,
+            amount_rwf    payments.amount_rwf%TYPE,
+            running_total NUMBER
+        );
+        TYPE t_tab IS TABLE OF t_row;
+        v_data t_tab;
+    BEGIN
+        SELECT TRUNC(paid_at),
+               amount_rwf,
+               SUM(amount_rwf) OVER (ORDER BY paid_at
+                                     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        BULK COLLECT INTO v_data
+        FROM   payments
+        WHERE  status = 'COMPLETED'
+        ORDER  BY paid_at;
+
+        DBMS_OUTPUT.PUT_LINE(RPAD('Date',14) || RPAD('Amount',16) || 'Running Total');
+        FOR i IN 1 .. v_data.COUNT LOOP
+            DBMS_OUTPUT.PUT_LINE(
+                RPAD(TO_CHAR(v_data(i).paid_at,'YYYY-MM-DD'),14) ||
+                RPAD(v_data(i).amount_rwf,16) ||
+                v_data(i).running_total);
+        END LOOP;
+    END print_running_revenue;
+
+    FUNCTION get_event_sales (p_event_id IN events.event_id%TYPE)
+    RETURN t_event_sales_tab PIPELINED AS
+        TYPE t_raw IS TABLE OF t_event_sales_row;
+        v_rows t_raw;
+    BEGIN
+        SELECT t.event_id,
+               e.event_name,
+               COUNT(CASE WHEN t.status IN ('SOLD','USED') THEN 1 END),
+               SUM(CASE WHEN b.status = 'CONFIRMED' THEN bi.price_paid_rwf ELSE 0 END)
+        BULK COLLECT INTO v_rows
+        FROM   tickets       t
+        JOIN   events        e  ON e.event_id   = t.event_id
+        LEFT JOIN booking_items bi ON bi.ticket_id = t.ticket_id
+        LEFT JOIN bookings      b  ON b.booking_id = bi.booking_id
+        WHERE  t.event_id = p_event_id
+        GROUP  BY t.event_id, e.event_name;
+
+        FOR i IN 1 .. v_rows.COUNT LOOP
+            PIPE ROW(v_rows(i));
+        END LOOP;
+    END get_event_sales;
+
+END pkg_reports;
+/
+```
+
+Phases VI–VII are not started.
 
 ---
 
@@ -329,8 +860,19 @@ fumba_25401_smartTicket/
 │   ├── business_process/ # [Phase I] BPMN diagram (.drawio, .pdf, .png), explanation .pdf
 │   └── design/           # [Phase II] normalization.md, erd.png, data_dictionary.md
 ├── database/setup/       # [Phase III] 01–05 SQL scripts: PDB, user, tablespaces, archive log, verify
-├── screenshots/          # [Phase III] evidence screenshots and verify output
-└── (later phases add: more of database/ [IV–VI], innovation/ [VII])
+├── database/ddl/         # [Phase IV] tables, constraints, indexes, views
+├── database/dml/         # [Phase IV] staging load, cleaning, table load
+├── database/tests/       # [Phase IV] constraint tests, delete rules, validation
+├── database/run_phase5.sql # [Phase V] master runner for all PL/SQL objects
+├── plsql/
+│   ├── packages/         # [Phase V] pkg_ticketing, pkg_gate, pkg_reports
+│   ├── procedures/       # [Phase V] sp_book_tickets, sp_record_payment, sp_cancel_booking, sp_scan_ticket, sp_release_expired_holds
+│   ├── functions/        # [Phase V] fn_booking_total, fn_available_seats, fn_occupancy_pct, fn_customer_ticket_count
+│   └── analytics/        # [Phase V] five window-function analytics queries
+├── tests/                # [Phase V] end-to-end PL/SQL test script
+├── queries/              # [Phase IV] joins, GROUP BY, subqueries, views, execution plan
+├── screenshots/          # [Phase III–IV] evidence screenshots and verify output
+└── (later phases add: innovation/ [VII])
 ```
 
 ## 9. References
