@@ -10,7 +10,7 @@
 | **Instructor** | Eric Maniraguha |
 | **Academic year** | 2026–2027, Semester I |
 | **Repository** | https://github.com/fumbaking/fumba_25401_smartTicket |
-| **Current phase** | Phases I–III done; next: Phase IV (tables and data loading) |
+| **Current phase** | Phases 0–IV done; next: Phase V (PL/SQL development) |
 
 ## Deliverables by phase
 
@@ -22,7 +22,7 @@ Files stay in the folders that each phase's instructions require. This index gro
 | I | Business process modelling (BPMN/UML swimlane) | ✅ Done |
 | II | Data sourcing, normalisation, logical design | ✅ Done |
 | III | Pluggable database (PDB) creation | ✅ Done |
-| IV | Tables and data loading | ⏳ Not started |
+| IV | Tables, data loading and validation | ✅ Done |
 | V | PL/SQL development | ⏳ Not started |
 | VI | Advanced programming and auditing | ⏳ Not started |
 | VII | Documentation, innovation, final presentation | ⏳ Not started |
@@ -63,12 +63,12 @@ Files stay in the folders that each phase's instructions require. This index gro
 | [data/events_all.csv](data/events_all.csv) · [data/event_listings_all.csv](data/event_listings_all.csv) | The daily files joined into one file each, with no values changed |
 | [data/dataset_card.md](data/dataset_card.md) | Source, licence, format, size, date collected, what one record represents, and the data-quality counts |
 | [docs/design/normalization.md](docs/design/normalization.md) | UNF → 1NF → 2NF → 3NF with real rows, mapping of every raw field, class-demo trace |
-| [docs/design/erd.png](docs/design/erd.png) | Logical ERD, 16 tables, crow's-foot notation |
+| [docs/design/erd.png](docs/design/erd.png) | Final ERD, 16 tables, crow's-foot notation |
 | [docs/design/data_dictionary.md](docs/design/data_dictionary.md) | Every column: meaning, key, required, unique; relationships with cardinality and optionality |
 
-**Logical ERD (16 tables, 3NF)**
+**ERD (16 tables, 3NF; updated in Phase IV)**
 
-![SmartTicket logical ERD](docs/design/erd.png)
+![SmartTicket ERD](docs/design/erd.png)
 
 ### Phase III: Database (PDB) Creation
 
@@ -159,7 +159,28 @@ EM_HTTPS_PORT
 
 ### Phases IV–VII
 
-*Not started yet.* New files will be listed under their phase here.
+#### Phase IV: Tables, data loading and validation (done)
+
+| File | What it is |
+|---|---|
+| [docs/design/erd.png](docs/design/erd.png) · [erd.svg](docs/design/erd.svg) | Final ERD and its source |
+| [docs/design/data_dictionary.md](docs/design/data_dictionary.md) | Data types, constraints, table reasons, foreign-key decisions, indexes |
+| [database/ddl/](database/ddl/) | 01 tables · 02 constraints · 03 indexes · 04 views |
+| [database/dml/](database/dml/) | 05 staging load · 06 cleaning · 07 table load |
+| [database/tests/](database/tests/) | 08 constraint tests · 09 delete rules · 10 validation |
+| [queries/](queries/) | Joins, GROUP BY, subqueries, views, execution plan |
+
+To run everything, from the repository root:
+
+```text
+sqlplus fumba_admin@//localhost:1521/b_25401_fumba_smartticket_db @database/run_phase4.sql
+```
+
+Script 05 creates the directory objects `ST_DATA` and `ST_RAW`, which must point to the `data` and `data\raw` folders of your local copy (the scripts assume `C:\fumba_25401_smartTicket`). Screenshots of every test and query, each showing the PDB name, are in `screenshots/`.
+
+**Result:** 16 tables, 153 named constraints (all enabled and validated), 42 indexes, 4 views. Row counts: venues 197, events 1,370, tickets 13,529, customers 500, bookings 600, payments 530. All 18 foreign-key orphan checks return 0, and all 13 constraint tests and 5 delete-rule tests behave as designed.
+
+Phases V–VII are not started.
 
 ---
 
@@ -173,12 +194,16 @@ Rwanda's events sector is growing fast. MICE revenue reached **US$95 million in 
 
 There is no open, rule-enforcing database that guarantees **one seat → one sale → one entry** and reports it live.
 
+### Rwanda setting
+
+SmartTicket is built for Rwanda: prices in RWF, MoMo as the default payment method, Kigali time, the provinces and Kigali City as customer regions, and Rwandan public holidays. The SeatGeek dataset supplies real venue, section and seat structures. Events at BK Arena, Amahoro Stadium and the Kigali Convention Centre, with their seats, customers and sales, are **sample data** for testing, with venue ids from 9000001 and event ids from 99000001.
+
 ## 2. Objectives
 
 **Main objective:** design and implement an Oracle database with PL/SQL that sells, validates and reports event tickets in real time, and that prevents double sales, scalping and fraudulent entry.
 
 **Specific objectives**
-1. Normalise the real SeatGeek events dataset into 3NF tables and load **1,364 events, 194 venues and the real seat positions from 30,000 listings** (see the [dataset card](data/dataset_card.md) for exact counts).
+1. Normalise the real SeatGeek events dataset into 3NF tables and load **1,364 events, 194 venues and the 11,129 distinct seat positions named in the listings** (most of the 30,000 listings hide seat numbers) (see the [dataset card](data/dataset_card.md) for exact counts).
 2. Build a PL/SQL package that **books, pays for and cancels** tickets, with full exception handling.
 3. Enforce anti-fraud business rules with **triggers**: no double sale, a maximum of 6 tickets per customer per event, single-use gate entry, and no booking after the event has started.
 4. **Audit** every data change and every denied attempt, and apply the Phase VI weekday/holiday restriction rule.
