@@ -885,7 +885,7 @@ END trg_audit_bookings_compound;
 /
 ```
 
-Phases VII is not started.
+
 
 ---
 
