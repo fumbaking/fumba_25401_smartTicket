@@ -10,7 +10,7 @@
 | **Instructor** | Eric Maniraguha |
 | **Academic year** | 2026–2027, Semester I |
 | **Repository** | https://github.com/fumbaking/fumba_25401_smartTicket |
-| **Current phase** | Phases 0–V done; next: Phase VI (advanced programming and auditing) |
+| **Current phase** | Phases 0–VI done; next: Phase VII (documentation, innovation, final presentation) |
 
 ## Deliverables by phase
 
@@ -24,7 +24,7 @@ Files stay in the folders that each phase's instructions require. This index gro
 | III | Pluggable database (PDB) creation | ✅ Done |
 | IV | Tables, data loading and validation | ✅ Done |
 | V | PL/SQL development | ✅ Done |
-| VI | Advanced programming and auditing | ⏳ Not started |
+| VI | Advanced programming and auditing | ✅ Done |
 | VII | Documentation, innovation, final presentation | ⏳ Not started |
 
 ### Phase 0: Research, Data Source and Project Proposal
@@ -719,7 +719,173 @@ END pkg_reports;
 /
 ```
 
-Phases VI–VII are not started.
+---
+
+#### Phase VI: Advanced Programming and Auditing (done)
+
+| File | What it is |
+|---|---|
+| [plsql/triggers/01_fn_is_restricted_day.sql](plsql/triggers/01_fn_is_restricted_day.sql) | Function: returns TRUE on weekdays (Mon–Fri) or public holidays in the upcoming month |
+| [plsql/triggers/02_trg_restrict_bookings.sql](plsql/triggers/02_trg_restrict_bookings.sql) | Simple BEFORE trigger: blocks INSERT/UPDATE/DELETE on BOOKINGS on restricted days |
+| [plsql/triggers/03_trg_restrict_tickets.sql](plsql/triggers/03_trg_restrict_tickets.sql) | Simple BEFORE trigger: blocks INSERT/UPDATE/DELETE on TICKETS on restricted days |
+| [plsql/triggers/04_trg_restrict_payments.sql](plsql/triggers/04_trg_restrict_payments.sql) | Simple BEFORE trigger: blocks INSERT/UPDATE/DELETE on PAYMENTS on restricted days |
+| [plsql/triggers/05_trg_audit_compound.sql](plsql/triggers/05_trg_audit_compound.sql) | Compound trigger on BOOKINGS: collects all row changes and writes them to AUDIT_LOG in one autonomous transaction after the statement |
+| [plsql/triggers/06_security_roles.sql](plsql/triggers/06_security_roles.sql) | Roles `st_app_role` and `st_report_role`, read-only user `st_reporter`, SQL-injection notes |
+| [queries/06_audit_log_queries.sql](queries/06_audit_log_queries.sql) | Six audit log queries: full log, denied only, counts per table, daily denied trend, restriction denials, activity by user |
+| [tests/02_phase6_tests.sql](tests/02_phase6_tests.sql) | Phase VI tests: restriction rule, audit logging, security, SQL-injection prevention |
+| [trace/README.md](trace/README.md) | TKPROF instructions, trace file locations, comparison table for TX1 vs TX2 |
+| [trace/trace_tx1_book.sql](trace/trace_tx1_book.sql) | Traced transaction 1: `pkg_ticketing.book_tickets` |
+| [trace/trace_tx2_report.sql](trace/trace_tx2_report.sql) | Traced transaction 2: `pkg_reports.print_event_revenue_rank` |
+| [database/run_phase6.sql](database/run_phase6.sql) | Master runner: compiles all Phase VI objects in order |
+
+To run everything, from the repository root:
+
+```text
+sqlplus fumba_admin@//localhost:1521/b_25401_fumba_smartticket_db @database/run_phase6.sql
+```
+
+---
+
+### Phase VI — Source code and explanations
+
+#### `fn_is_restricted_day` — weekday / holiday check
+
+**What it does:** returns `TRUE` when the given date (default `TRUNC(SYSDATE)`) is a Monday–Friday **or** falls on a public holiday stored in `PUBLIC_HOLIDAYS` within the current or next calendar month. All three restriction triggers call this function before allowing any DML.
+
+The weekday check uses ISO-week arithmetic (`MOD(date - TRUNC(date,'IW'), 7)`) which is NLS-independent: 0 = Monday … 4 = Friday are restricted, 5 = Saturday and 6 = Sunday are allowed. The holiday window is `TRUNC(SYSDATE,'MM')` to `LAST_DAY(ADD_MONTHS(TRUNC(SYSDATE,'MM'),1))`, so it rolls forward automatically at month-end.
+
+```sql
+CREATE OR REPLACE FUNCTION fn_is_restricted_day (
+    p_check_date IN DATE DEFAULT TRUNC(SYSDATE)
+) RETURN BOOLEAN
+AS
+    v_day_of_week  NUMBER;
+    v_holiday_cnt  NUMBER;
+BEGIN
+    v_day_of_week := MOD(TRUNC(p_check_date) - TRUNC(p_check_date,'IW'), 7);
+    IF v_day_of_week BETWEEN 0 AND 4 THEN
+        RETURN TRUE;
+    END IF;
+
+    SELECT COUNT(*) INTO v_holiday_cnt
+    FROM   public_holidays
+    WHERE  holiday_date = TRUNC(p_check_date)
+    AND    holiday_date >= TRUNC(p_check_date, 'MM')
+    AND    holiday_date <= LAST_DAY(ADD_MONTHS(TRUNC(p_check_date, 'MM'), 1));
+
+    RETURN v_holiday_cnt > 0;
+EXCEPTION
+    WHEN OTHERS THEN RETURN TRUE;
+END fn_is_restricted_day;
+/
+```
+
+---
+
+#### Simple restriction triggers (`trg_restrict_bookings`, `trg_restrict_tickets`, `trg_restrict_payments`)
+
+**What they do:** each is a `BEFORE INSERT OR UPDATE OR DELETE FOR EACH ROW` trigger on its table. When `fn_is_restricted_day` returns `TRUE`, the trigger:
+1. Writes a `DENIED` row to `AUDIT_LOG` using a nested autonomous transaction (so the log entry survives the rollback of the main statement).
+2. Raises `ORA-20010` with a clear message.
+
+```sql
+CREATE OR REPLACE TRIGGER trg_restrict_bookings
+BEFORE INSERT OR UPDATE OR DELETE ON bookings
+FOR EACH ROW
+DECLARE
+    v_op  VARCHAR2(6);
+    v_key VARCHAR2(100);
+BEGIN
+    IF fn_is_restricted_day(TRUNC(SYSDATE)) THEN
+        v_op  := CASE WHEN INSERTING THEN 'INSERT'
+                      WHEN UPDATING THEN 'UPDATE'
+                      ELSE 'DELETE' END;
+        v_key := CASE WHEN INSERTING THEN 'new'
+                      ELSE TO_CHAR(:OLD.booking_id) END;
+        DECLARE
+            PRAGMA AUTONOMOUS_TRANSACTION;
+        BEGIN
+            INSERT INTO audit_log (action_type, table_name, record_key, action_status, message)
+            VALUES (v_op, 'BOOKINGS', v_key, 'DENIED',
+                    'DML blocked: weekday or public holiday (' ||
+                    TO_CHAR(SYSDATE,'YYYY-MM-DD DY') || ')');
+            COMMIT;
+        END;
+        RAISE_APPLICATION_ERROR(-20010,
+            'DML on BOOKINGS is not allowed on weekdays or public holidays.');
+    END IF;
+END trg_restrict_bookings;
+/
+```
+
+*(Identical pattern for `trg_restrict_tickets` and `trg_restrict_payments`.)*
+
+---
+
+#### `trg_audit_bookings_compound` — compound audit trigger
+
+**Why a compound trigger?** A simple `FOR EACH ROW` trigger cannot read the table it is defined on when the same statement modifies multiple rows — Oracle raises `ORA-04091 (mutating table)`. A compound trigger solves this by splitting work across timing points: the `BEFORE EACH ROW` section collects changed rows into a PL/SQL collection (no table read needed), and the `AFTER STATEMENT` section writes all collected rows to `AUDIT_LOG` in one autonomous transaction after the table is no longer mutating.
+
+**How denied attempts survive a rollback:** the `AFTER STATEMENT` section uses `PRAGMA AUTONOMOUS_TRANSACTION` and issues its own `COMMIT`. This commit is independent of the main transaction, so even if the main DML is rolled back the audit row is already persisted.
+
+```sql
+CREATE OR REPLACE TRIGGER trg_audit_bookings_compound
+FOR INSERT OR UPDATE OR DELETE ON bookings
+COMPOUND TRIGGER
+
+    TYPE t_audit_row IS RECORD (
+        action_type   VARCHAR2(6),
+        record_key    VARCHAR2(100),
+        action_status VARCHAR2(7),
+        message       VARCHAR2(4000)
+    );
+    TYPE t_audit_tab IS TABLE OF t_audit_row INDEX BY PLS_INTEGER;
+    g_rows t_audit_tab;
+    g_idx  PLS_INTEGER := 0;
+
+    BEFORE EACH ROW IS
+        v_op  VARCHAR2(6);
+        v_key VARCHAR2(100);
+        v_msg VARCHAR2(4000);
+    BEGIN
+        v_op  := CASE WHEN INSERTING THEN 'INSERT'
+                      WHEN UPDATING THEN 'UPDATE'
+                      ELSE 'DELETE' END;
+        v_key := CASE WHEN INSERTING THEN 'new'
+                      ELSE TO_CHAR(:OLD.booking_id) END;
+        IF INSERTING THEN
+            v_msg := 'Booking created for customer ' || :NEW.customer_id;
+        ELSIF UPDATING THEN
+            v_msg := 'Booking ' || :OLD.booking_id ||
+                     ' status: ' || :OLD.status || ' -> ' || :NEW.status;
+        ELSE
+            v_msg := 'Booking ' || :OLD.booking_id || ' deleted';
+        END IF;
+        g_idx := g_idx + 1;
+        g_rows(g_idx).action_type   := v_op;
+        g_rows(g_idx).record_key    := v_key;
+        g_rows(g_idx).action_status := 'ALLOWED';
+        g_rows(g_idx).message       := v_msg;
+    END BEFORE EACH ROW;
+
+    AFTER STATEMENT IS
+        PRAGMA AUTONOMOUS_TRANSACTION;
+    BEGIN
+        FOR i IN 1 .. g_idx LOOP
+            INSERT INTO audit_log (action_type, table_name, record_key, action_status, message)
+            VALUES (g_rows(i).action_type, 'BOOKINGS',
+                    g_rows(i).record_key, g_rows(i).action_status, g_rows(i).message);
+        END LOOP;
+        COMMIT;
+        g_rows.DELETE;
+        g_idx := 0;
+    END AFTER STATEMENT;
+
+END trg_audit_bookings_compound;
+/
+```
+
+Phases VII is not started.
 
 ---
 
